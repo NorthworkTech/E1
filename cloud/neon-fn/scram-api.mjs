@@ -1432,7 +1432,7 @@ const OAUTH_PROVIDERS = {
     clientIdEnv: "GUIDE_CLIENT_ID",
     secretEnv: "GUIDE_CLIENT_SECRET",
     redirect: "https://northwork.app/pocket/app/oauth/guide/callback",
-    tokenAuth: "basic", // Guide: client_id + guide:access key as HTTP Basic
+    tokenAuth: "basic", // Fio (formerly Guide): client_id + guide:access key as HTTP Basic
   },
 };
 const oauthDiscovery = new Map();

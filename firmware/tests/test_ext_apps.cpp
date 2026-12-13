@@ -60,7 +60,7 @@ struct TStorage : PlatformStorage {
 
 static const char* kApps = R"({"apps":[{"id":"org.guidelearning.classroom","name":"Classroom","version":"1.0.0",
  "icon_pbm_b64":"ICON","surfaces":["app","today"],"status":"ok","updated_at":"2026-11-25T09:00:00Z",
- "feed":{"schema":"pocket-feed/1","title":"Guide Classroom","today":"Biology at 10:15","screens":[
+ "feed":{"schema":"pocket-feed/1","title":"Fio Classroom","today":"Biology at 10:15","screens":[
   {"id":"main","title":"Today","blocks":[{"type":"header","text":"Next class"},{"type":"kv","key":"Biology","value":"10:15"},
    {"type":"row","text":"Homework","detail":"2 due","go":"hw"},{"type":"text","text":"A long announcement from your teacher."}]},
   {"id":"hw","title":"Homework","blocks":[{"type":"row","text":"Essay draft","detail":"Thu"}]}]}},

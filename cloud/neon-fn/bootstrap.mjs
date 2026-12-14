@@ -11,11 +11,11 @@ let modPromise = null;
 export default {
   async fetch(r) {
     const u = new URL(r.url);
-    const P = "98e0382abb175b3b12cdf2014ca46002e44bd28b";
+    const P = "28b70edfadcd727661a2e993c0ae702993a1281a";
     const U =
       "https://raw.githubusercontent.com/NorthworkTech/Pocket/" +
       P +
-      "/cloud/neon-fn/scram-api.mjs?cb=v122e1app";
+      "/cloud/neon-fn/scram-api.mjs?cb=v123fio";
     if (u.pathname === "/v1/bootstrap") {
       return Response.json({ ok: true, pin: P, src: U });
     }

@@ -1428,7 +1428,7 @@ const APP_RETURN_HOSTS = new Set(["northwork.app", "www.northwork.app", "northwo
 const APP_DEFAULT_RETURN = "https://northwork.app/e1/app/apps";
 const OAUTH_PROVIDERS = {
   guide: {
-    issuer: "https://guidelearning.org",
+    issuer: "https://fiolearning.org", // Fio (formerly Guide); guidelearning.org works until Dec 2027
     clientIdEnv: "GUIDE_CLIENT_ID",
     secretEnv: "GUIDE_CLIENT_SECRET",
     redirect: "https://northwork.app/pocket/app/oauth/guide/callback",
@@ -1969,7 +1969,7 @@ async function ensureAdminSchema() {
     created_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ
   )`);
-  // Pocket Family, Calendar on Today, device backups (scram-api-v28-e1app).
+  // Pocket Family, Calendar on Today, device backups (scram-api-v29-fio).
   await query(`ALTER TABLE device_links ADD COLUMN IF NOT EXISTS backup_requested_at TIMESTAMPTZ`);
   await query(`ALTER TABLE cloud_lists ADD COLUMN IF NOT EXISTS family_id TEXT`);
   await query(`CREATE TABLE IF NOT EXISTS families (
@@ -2506,7 +2506,7 @@ export default {
     // Health does not depend on DB schema readiness so it stays useful for diagnosing DB-layer issues.
     if (path === "/health" || path === "/" || path === "/v1/health") {
       const sha256 = await getSelfSourceSha256();
-      return json(req, { ok: true, build: "scram-api-v28-e1app", sourceSha256: sha256 });
+      return json(req, { ok: true, build: "scram-api-v29-fio", sourceSha256: sha256 });
     }
     try {
       await readySchema();
@@ -3682,7 +3682,7 @@ export default {
         const secrets = await loadSttSecrets();
         return json(req, {
           ok: true,
-          build: "scram-api-v28-e1app",
+          build: "scram-api-v29-fio",
           providers: {
             openai: Boolean(secrets.openai),
             groq: Boolean(secrets.groq),

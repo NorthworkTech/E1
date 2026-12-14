@@ -10,7 +10,7 @@ export const FEED_MAX_BYTES = 16 * 1024;
 export const APP_DEFAULT_RETURN = "https://northwork.app/e1/app/apps";
 const RETURN_HOSTS = new Set(["northwork.app", "www.northwork.app", "northwork.dev", "www.northwork.dev"]);
 export const OAUTH_PROVIDERS: Record<string, { issuer: string; redirect: string }> = {
-  guide: { issuer: "https://guidelearning.org", redirect: "https://northwork.app/pocket/app/oauth/guide/callback" },
+  guide: { issuer: "https://fiolearning.org", redirect: "https://northwork.app/pocket/app/oauth/guide/callback" },
 };
 
 export type AppManifest = {

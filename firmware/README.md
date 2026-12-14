@@ -1,6 +1,6 @@
-# FrostOS firmware (Northwork E1)
+# Frost Paper firmware (Northwork E1)
 
-FrostOS, the device firmware for **Northwork E1** (E Series) on the **Waveshare ESP32-S3-ePaper-3.97**, per the Build Spec.
+Frost Paper, the device firmware for **Northwork E1** (E Series) on the **Waveshare ESP32-S3-ePaper-3.97**, per the Build Spec.
 
 ## Spec precedence
 

@@ -36,7 +36,7 @@ bool App::parse_firmware_latest(const std::string& json, FirmwareUpdateInfo* out
   out->version_name = root.get_string("version_name");
   if (out->version_name.empty()) {
     const std::string dv = root.get_string("display_version");
-    out->version_name = dv.empty() ? std::string("FrostOS update") : std::string(kOsName) + " " + dv;
+    out->version_name = dv.empty() ? std::string("Frost Paper update") : std::string(kOsName) + " " + dv;
   }
   out->notes.clear();
   if (const JsonValue* notes = root.get("notes"); notes && notes->is_array()) {
@@ -115,7 +115,7 @@ void App::render_update() {
   if (s == ScreenId::SettingsUpdateProgress && ota_installing_) {
     ui::waves(canvas_, kContentTop + 8, 250);
     canvas_.draw_text_centered(kCanvasW / 2, 360, "Installing update", Canvas::TextRole::ScreenTitle, Gray::G0);
-    const std::string& name = update_info_.version_name.empty() ? std::string("FrostOS update") : update_info_.version_name;
+    const std::string& name = update_info_.version_name.empty() ? std::string("Frost Paper update") : update_info_.version_name;
     canvas_.draw_text_centered(kCanvasW / 2, 416, name, Canvas::TextRole::Secondary, Gray::G0);
     canvas_.draw_text_centered(kCanvasW / 2, 460, "E1 restarts when it's done.", Canvas::TextRole::Caption, Gray::G0);
     canvas_.draw_text_centered(kCanvasW / 2, 486, "Keep it nearby and charged.", Canvas::TextRole::Caption, Gray::G0);

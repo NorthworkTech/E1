@@ -212,7 +212,7 @@ void App::render_settings() {
   if (s == ScreenId::SettingsAbout) {
     ui::header(canvas_, "About", true);
     char ver[32];
-    std::snprintf(ver, sizeof(ver), "%s (%s)", kOsDisplayName, kConsumerVersion);
+    std::snprintf(ver, sizeof(ver), "%s", kOsDisplayName);  // e.g. "Frost Paper 2.6.2" — the version is already in the name
     int y = kListTop + 4;
     y = ui::kv(canvas_, y, "Model", kProductName);
     y = ui::kv(canvas_, y, "Made by", "Northwork");

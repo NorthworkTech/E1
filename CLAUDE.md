@@ -1,6 +1,6 @@
 # Pocket — working notes for Claude
 
-Calm e-ink device (Northwork E1, E Series, running FrostOS; ESP32-S3 + Waveshare 3.97"
+Calm e-ink device (Northwork E1, E Series, running Frost Paper (FrostOS family); ESP32-S3 + Waveshare 3.97"
 e-paper), the phone-only E Series Companion PWA, and the E Series Cloud API. See README.md and
 each package README.
 
@@ -51,6 +51,6 @@ each package README.
 ## Brand
 
 - Subscription is always "E Series Cloud" (never "Connect" or "Pocket Cloud"). The device is
-  "Northwork E1" (E Series), the OS is "FrostOS", the app is "E Series Companion"; no "Pocket"
+  "Northwork E1" (E Series), the system is "Frost Paper" (part of the FrostOS family; never "Frost OS"), the app is "E Series Companion"; no "Pocket"
   in user-facing text (internal identifiers, paths and repo names keep "pocket"). Companion is
   phone-only.

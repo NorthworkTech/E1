@@ -36,7 +36,7 @@ export function DeveloperPage() {
       <div className="panel stack" role="status">
         <p style={{ margin: 0, fontWeight: 600 }}>Submissions are coming soon</p>
         <p className="muted" style={{ margin: 0 }}>
-          Review isn't available yet. FrostOS updates still come only from the official{' '}
+          Review isn't available yet. Frost Paper updates still come only from the official{' '}
           <code>firmware-latest</code> release over the air.
         </p>
       </div>

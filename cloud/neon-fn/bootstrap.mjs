@@ -13,7 +13,7 @@ export default {
     const u = new URL(r.url);
     const P = "28b70edfadcd727661a2e993c0ae702993a1281a";
     const U =
-      "https://raw.githubusercontent.com/NorthworkTech/Pocket/" +
+      "https://raw.githubusercontent.com/NorthworkTech/E1/" +
       P +
       "/cloud/neon-fn/scram-api.mjs?cb=v123fio";
     if (u.pathname === "/v1/bootstrap") {

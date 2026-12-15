@@ -28,7 +28,7 @@ Each package has its own README with setup and test instructions.
 2. Install [E Series Companion](https://northwork.app/pocket/app/get-companion) on your phone to pair it.
 3. Optionally, add **E Series Cloud** ($2.99/month, 7-day free trial) to keep Notes, Lists, Music and Reading in sync everywhere.
 
-Updates arrive over the air from **Home → Update**. If you ever need an official firmware package for recovery, use the [`firmware-latest`](https://github.com/NorthworkTech/Pocket/releases/tag/firmware-latest) release, never a third-party image.
+Updates arrive over the air from **Home → Update**. If you ever need an official firmware package for recovery, use the [`firmware-latest`](https://github.com/NorthworkTech/E1/releases/tag/firmware-latest) release, never a third-party image.
 
 ## Building from source
 

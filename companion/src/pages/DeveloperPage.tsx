@@ -47,7 +47,7 @@ export function DeveloperPage() {
         </Link>
         <a
           className="btn btn-ghost"
-          href="https://github.com/NorthworkTech/Pocket"
+          href="https://github.com/NorthworkTech/E1"
           target="_blank"
           rel="noreferrer"
         >

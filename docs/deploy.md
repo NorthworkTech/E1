@@ -77,7 +77,7 @@ Until these are set, CI still **builds and tests** on every `main` push; optiona
 Every `main` Deploy run builds an ESP32-S3 merge-binary and publishes it as:
 
 - Actions artifact `pocket-firmware-esp32s3`
-- Rolling release tag [`firmware-latest`](https://github.com/NorthworkTech/Pocket/releases/tag/firmware-latest)
+- Rolling release tag [`firmware-latest`](https://github.com/NorthworkTech/E1/releases/tag/firmware-latest)
 
 ### MacBook one-shot (preferred)
 

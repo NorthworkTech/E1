@@ -1969,7 +1969,7 @@ async function ensureAdminSchema() {
     created_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ
   )`);
-  // Pocket Family, Calendar on Today, device backups (scram-api-v29-fio).
+  // Pocket Family, Calendar on Today, device backups (scram-api-v30-e1repo).
   await query(`ALTER TABLE device_links ADD COLUMN IF NOT EXISTS backup_requested_at TIMESTAMPTZ`);
   await query(`ALTER TABLE cloud_lists ADD COLUMN IF NOT EXISTS family_id TEXT`);
   await query(`CREATE TABLE IF NOT EXISTS families (
@@ -2506,7 +2506,7 @@ export default {
     // Health does not depend on DB schema readiness so it stays useful for diagnosing DB-layer issues.
     if (path === "/health" || path === "/" || path === "/v1/health") {
       const sha256 = await getSelfSourceSha256();
-      return json(req, { ok: true, build: "scram-api-v29-fio", sourceSha256: sha256 });
+      return json(req, { ok: true, build: "scram-api-v30-e1repo", sourceSha256: sha256 });
     }
     try {
       await readySchema();
@@ -3644,7 +3644,7 @@ export default {
       // Release asset first (always current), then the northwork.app mirror.
       if (req.method === "GET" && path === "/v1/firmware/latest") {
         const manifestUrls = [
-          "https://github.com/NorthworkTech/Pocket/releases/download/firmware-latest/firmware-manifest.json",
+          "https://github.com/NorthworkTech/E1/releases/download/firmware-latest/firmware-manifest.json",
           "https://northwork.app/pocket/firmware-manifest.json",
         ];
         for (const manifestUrl of manifestUrls) {
@@ -3669,7 +3669,7 @@ export default {
           ok: true,
           build_id: "POCKET-LIVE-unknown",
           version: "firmware-latest",
-          url: "https://github.com/NorthworkTech/Pocket/releases/download/firmware-latest/pocket.bin",
+          url: "https://github.com/NorthworkTech/E1/releases/download/firmware-latest/pocket.bin",
           size: 0,
           channel: "stable",
         }, 200, { "cache-control": "public, max-age=30" });
@@ -3682,7 +3682,7 @@ export default {
         const secrets = await loadSttSecrets();
         return json(req, {
           ok: true,
-          build: "scram-api-v29-fio",
+          build: "scram-api-v30-e1repo",
           providers: {
             openai: Boolean(secrets.openai),
             groq: Boolean(secrets.groq),

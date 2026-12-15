@@ -99,7 +99,7 @@ void App::render_onboarding() {
     case ScreenId::OnboardingWelcome: {
       title("Welcome to E1");
       int y = canvas_.draw_text_wrapped(kSideMargin, below_title(ty) - 4, kWrapW, kLineGap,
-                                        "Notes, lists, and daily tools \xE2\x80\x94 quiet, focused, always with you.",
+                                        "Notes, lists, music, and reading on e-ink.",
                                         Canvas::TextRole::Body, Gray::G0);
       y = lead(y + 8, "Setup takes about three minutes with Companion on your phone.");
       const int art_y = y + 24;

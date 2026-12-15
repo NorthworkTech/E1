@@ -19,7 +19,7 @@ const FEATURES = [
   {
     key: 'lists',
     title: 'Lists',
-    body: 'Shopping, packing, and everyday checklists that stay calm on e-ink and handy in Companion.',
+    body: 'Shopping, packing, and everyday checklists on E1 and in Companion.',
   },
   {
     key: 'music',
@@ -360,7 +360,7 @@ function LegacyLandingPage() {
           </p>
           <h1 className="landing-hero__title">
             <span className="landing-hero__word" style={{ ['--i' as string]: 1 }}>
-              Calm e-ink for everyday life
+              Northwork E1
             </span>
           </h1>
           <p className="landing-hero__lede">
@@ -392,7 +392,7 @@ function LegacyLandingPage() {
               <p className="landing-shop__eyebrow">Device</p>
               <h3>Northwork E1</h3>
               <p>
-                Calm e-ink for Notes, Lists, Music, and Reading. Works offline, with optional E Series
+                E-ink for Notes, Lists, Music, and Reading. Works offline, with optional E Series
                 Cloud sync through Companion on your phone.
               </p>
             </div>
@@ -412,7 +412,7 @@ function LegacyLandingPage() {
 
         <section id="features" className="landing-section landing-features">
           <h2 className="landing-section__title">
-            <span>Everyday</span> <span>tools,</span> <span>quietly</span>
+            <span>Apps</span> <span>on</span> <span>E1</span>
           </h2>
           <p className="landing-section__lede">
             E1 keeps useful apps close, without feeds or badges. Companion handles linking, sync,
@@ -559,7 +559,7 @@ function LegacyLandingPage() {
           <div className="landing-footer__brand">
             <p className="landing-footer__name">E Series</p>
             <p>
-              Calm e-ink devices for everyday life, with Companion on your phone and optional E Series
+              E-ink devices, with Companion on your phone and optional E Series
               Cloud.
             </p>
           </div>

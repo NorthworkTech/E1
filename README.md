@@ -1,6 +1,6 @@
 # Northwork E1
 
-**A quieter pocket.** Northwork E1, the first device in the E Series, is a calm e-ink device for notes, lists, music and reading. It runs Frost Paper and works on its own; the E Series Companion phone app adds sync, backup and linking when you want them.
+Northwork E1, the first device in the E Series, is an e-ink device for notes, lists, music and reading. It runs Frost Paper and works on its own; the E Series Companion phone app adds sync, backup and linking when you want them.
 
 [Product page](https://northwork.app/pocket) · [Get E Series Companion](https://northwork.app/pocket/app/get-companion) · [Developers](https://northwork.app/pocket/app/developer) · [Support](https://northwork.app/support)
 

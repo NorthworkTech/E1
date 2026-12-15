@@ -122,16 +122,6 @@ int main() {
     CHECK(app.screen() == ScreenId::NotesDetail);
   }
 
-  // Ledger coming soon.
-  {
-    App app(store, clock, wifi, cloud, disp, &storage, nullptr);
-    boot_unlocked(app);
-    // Ledger is not on Home (placeholder) — reach its screen directly.
-    app.host_goto(ScreenId::LedgerComingSoon);
-    CHECK(app.screen() == ScreenId::LedgerComingSoon);
-    app.redraw(true);
-  }
-
   // Pass empty offline.
   {
     App app(store, clock, wifi, cloud, disp, &storage, nullptr);

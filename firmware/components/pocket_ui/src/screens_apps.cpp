@@ -1129,20 +1129,6 @@ void App::handle_notes(InputEvent e) {
   }
 }
 
-void App::render_ledger() {
-  draw_status_bar();
-  ui::header(canvas_, "Ledger", true);
-  ui::empty_state(canvas_, ui::Icon::Ledger, "Coming soon",
-                  "Track who owes what. Ledger arrives in a free update.", 360);
-  ui::button(canvas_, kBottomCtaY, "Back", true, ui::Icon::ChevronLeft, true);
-}
-
-void App::handle_ledger(InputEvent e) {
-  if (e == InputEvent::Back || e == InputEvent::Select || e == InputEvent::Home) {
-    go_home();
-  }
-}
-
 
 
 void App::render_pass() {

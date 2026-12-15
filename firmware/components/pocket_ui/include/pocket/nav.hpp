@@ -30,7 +30,7 @@ enum class ScreenId : uint16_t {
   NotesDetail,
   ListsList,
   ListsDetail,
-  LedgerComingSoon,
+  LedgerComingSoon,  // unused; kept so later ids keep their values
   ClockFace,
   ClockAlarms,
   ClockAlarmEdit,

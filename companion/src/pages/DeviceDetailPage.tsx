@@ -13,7 +13,6 @@ import { HomeOrderEditor } from '../components/HomeOrderEditor'
 
 const PARENTAL_APPS: { id: string; label: string }[] = [
   { id: 'notes', label: 'Notes' },
-  { id: 'ledger', label: 'Ledger' },
   { id: 'clock', label: 'Clock' },
   { id: 'pass', label: 'Pass' },
   { id: 'weather', label: 'Weather' },

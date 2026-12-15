@@ -813,8 +813,7 @@ void App::launch_home_app(HomeApp launch) {
       maybe_fetch_calendar(false);  // at most every 15 min; the cached events show offline
       nav_.push(ScreenId::Today);
       break;
-    case HomeApp::Ledger:
-      nav_.push(ScreenId::LedgerComingSoon);
+    case HomeApp::Ledger:  // not on Home; no screen
       break;
     case HomeApp::Clock:
       clock_tab_ = 0;
@@ -1474,9 +1473,6 @@ void App::handle(InputEvent e) {
     case ScreenId::ListsDetail:
       handle_notes(e);
       break;
-    case ScreenId::LedgerComingSoon:
-      handle_ledger(e);
-      break;
     case ScreenId::ClockFace:
     case ScreenId::ClockAlarms:
     case ScreenId::ClockAlarmEdit:
@@ -1560,9 +1556,6 @@ void App::render() {
     case ScreenId::ListsList:
     case ScreenId::ListsDetail:
       render_notes();
-      break;
-    case ScreenId::LedgerComingSoon:
-      render_ledger();
       break;
     case ScreenId::ClockFace:
     case ScreenId::ClockAlarms:

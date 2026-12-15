@@ -740,8 +740,6 @@ class App {
   bool weather_fetch_forecast();
   void music_load_local();
   void reading_load_local();
-  void render_ledger();
-  void handle_ledger(InputEvent e);
   void render_clock();
   void handle_clock(InputEvent e);
   void load_alarms();

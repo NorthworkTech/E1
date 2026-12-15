@@ -99,7 +99,6 @@ export function BillingPage() {
         </Group>
       ) : null}
 
-      <p className="footer-note">Yearly plan coming soon.</p>
     </div>
   )
 }

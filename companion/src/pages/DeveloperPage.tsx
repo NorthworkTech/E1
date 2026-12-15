@@ -28,15 +28,15 @@ export function DeveloperPage() {
         </p>
         <ul className="muted" style={{ margin: 0, paddingLeft: '1.2rem' }}>
           <li>Describe the change and where it runs (Companion, E Series Cloud, or E1)</li>
-          <li>Submit it for review from this console (coming soon)</li>
+          <li>Submit it for review</li>
           <li>Ship it to E1 once it's approved</li>
         </ul>
       </div>
 
       <div className="panel stack" role="status">
-        <p style={{ margin: 0, fontWeight: 600 }}>Submissions are coming soon</p>
+        <p style={{ margin: 0, fontWeight: 600 }}>Submissions aren't open</p>
         <p className="muted" style={{ margin: 0 }}>
-          Review isn't available yet. Frost Paper updates still come only from the official{' '}
+          Review isn't available. Frost Paper updates still come only from the official{' '}
           <code>firmware-latest</code> release over the air.
         </p>
       </div>

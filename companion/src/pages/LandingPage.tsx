@@ -397,7 +397,7 @@ function LegacyLandingPage() {
               </p>
             </div>
             <div className="landing-shop__actions">
-              <p className="landing-shop__status">Checkout coming soon</p>
+              <p className="landing-shop__status">Online checkout isn&rsquo;t available.</p>
               <a className="landing-btn landing-btn--solid" href="#download">
                 Download Companion
                 <span aria-hidden="true">→</span>

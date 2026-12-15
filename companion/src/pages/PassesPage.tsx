@@ -8,8 +8,8 @@ export function PassesPage() {
   return (
     <div className="page stack">
       <PageHeader title="Passes" back={{ to: '/home', label: 'Home' }} />
-      <EmptyState icon="pass" title="Coming soon">
-        Boarding passes and tickets from your E1 will show here in a free update.
+      <EmptyState icon="pass" title="Passes are on E1">
+        Open Pass on your E1 to see boarding passes and tickets. Companion doesn't show them.
       </EmptyState>
     </div>
   )

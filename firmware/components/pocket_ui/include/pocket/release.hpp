@@ -7,8 +7,8 @@ inline constexpr const char* kOsDisplayName = "Frost Paper 2.6.6";
 inline constexpr int kReleaseNoteCount = 4;
 inline constexpr const char* kReleaseNotes[] = {
     "Removes an unused placeholder screen.",
-    "Plainer wording during setup.",
+    "Clearer wording during setup.",
     "Family is now called Shared lists, and parental controls are now App locks.",
-    "Updates now come from the E1's new home on GitHub.",
+    "Updates are now delivered from a new location.",
 };
 }  // namespace pocket

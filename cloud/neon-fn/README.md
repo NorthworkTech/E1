@@ -117,4 +117,3 @@ original); extracted text capped at `BOOK_MAX_TEXT_BYTES` (4 MB).
 set by the device's music/device pull with `x-pocket-sd: 1`); otherwise `MUSIC_MAX_INTERNAL_BYTES`
 (2 MB, LittleFS-safe) applies. `GET /v1/music/limits` reports both to Companion.
 
-`index.ts` / `slim-entry.mjs` are older Hono/`pg` sketches — **do not deploy those** while live runs the SCRAM zip.

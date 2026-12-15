@@ -170,7 +170,7 @@ function DownloadCompanionCta({
   const label = children ?? 'Download Companion'
   if (phone) {
     return (
-      <Link className={className} to="/login?mode=signup">
+      <Link className={className} to="/login">
         {label}
         <span aria-hidden="true">→</span>
       </Link>
@@ -194,16 +194,16 @@ function DownloadPanel() {
       <div className="landing-download">
         <h2 className="landing-section__title">Download Companion</h2>
         <p className="landing-section__lede">
-          Companion is the phone app for E1. Add it to your Home Screen, create an account, then
+          Companion is the phone app for E1. Add it to your Home Screen, continue with Northwork, then
           link your E1.
         </p>
         <ol className="landing-steps">
           <li>Share → Add to Home Screen</li>
-          <li>Create your E Series Cloud account</li>
+          <li>Continue with Northwork to sign in</li>
           <li>Link E1 when it shows a QR code</li>
         </ol>
         <div className="landing-hero__ctas">
-          <Link className="landing-btn landing-btn--solid landing-btn--lg" to="/login?mode=signup">
+          <Link className="landing-btn landing-btn--solid landing-btn--lg" to="/login">
             Download Companion
             <span aria-hidden="true">→</span>
           </Link>
@@ -334,7 +334,7 @@ function LegacyLandingPage() {
           {phone ? (
             <Link
               className="landing-btn landing-btn--solid"
-              to="/login?mode=signup"
+              to="/login"
               onClick={() => setMenuOpen(false)}
             >
               Download Companion

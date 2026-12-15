@@ -13,11 +13,11 @@ import {
   destroySession,
   getEntitlementForUser,
   listDeviceLinks,
-  registerWithPassword,
   loginWithPassword,
   verifyEmailToken,
   checkNorthworkPass,
   getOrCreateUser,
+  findUserByEmail,
 } from "../lib/auth.js";
 import { readSessionToken } from "../middleware/auth.js";
 import { config } from "../config.js";
@@ -25,19 +25,9 @@ import { Errors } from "../lib/errors.js";
 
 export const authRoutes = new Hono<AppEnv>();
 
-authRoutes.post("/register", async (c) => {
-  const body = await c.req.json().catch(() => ({}));
-  const email = typeof body.email === "string" ? body.email : "";
-  const password = typeof body.password === "string" ? body.password : "";
-  const { verifyUrl } = registerWithPassword(email, password);
-  if (config.isDev || !process.env.SMTP_URL) {
-    console.log(`[verify-email] ${email.trim().toLowerCase()} → ${verifyUrl}`);
-  }
-  // SMTP delivery can be wired later via SMTP_URL / Resend; link is always created.
-  return c.json({
-    ok: true,
-    message: "Check your email for a verification link, then sign in.",
-  });
+/** New accounts are created only via "Continue with Northwork" (POST /northwork). */
+authRoutes.post("/register", async () => {
+  throw Errors.signupClosed();
 });
 
 authRoutes.post("/login", async (c) => {
@@ -76,6 +66,10 @@ authRoutes.get("/verify-email", async (c) => {
 authRoutes.post("/magic-link", async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const email = typeof body.email === "string" ? body.email : "";
+  // Sign-in only: a magic link never creates a new account.
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim().toLowerCase()) && !findUserByEmail(email)) {
+    throw Errors.signupClosed();
+  }
   const { token } = createMagicLink(email);
   const callbackUrl = `${config.publicBaseUrl}/v1/auth/callback?token=${encodeURIComponent(token)}`;
   if (config.isDev) {

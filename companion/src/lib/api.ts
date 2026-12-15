@@ -148,12 +148,6 @@ async function request<T>(path: string, opts: RequestOptions = {}): Promise<T> {
 
 export const api = {
   // Auth
-  register(email: string, password: string) {
-    return request<{ ok: true; message: string }>('/v1/auth/register', {
-      method: 'POST',
-      body: { email, password },
-    })
-  },
   async login(email: string, password: string) {
     const res = await request<{
       ok: true
@@ -253,7 +247,7 @@ export const api = {
   deleteList(id: string, payload: { updated_at: string; updated_by_device_id: string }) {
     return request<void>(`/v1/lists/${id}`, { method: 'DELETE', body: payload })
   },
-  /** Share a list with your Pocket Family (or stop sharing). Owner only. */
+  /** Share a list with your Shared lists group (or stop sharing). Owner only. */
   async shareList(id: string, shared: boolean) {
     const r = await request<{ list: PocketList }>(`/v1/lists/${encodeURIComponent(id)}/share`, {
       method: 'POST',
@@ -262,7 +256,7 @@ export const api = {
     return r.list
   },
 
-  // Pocket Family
+  // Shared lists groups (API: /v1/family)
   getFamily() {
     return request<{ family: Family | null }>('/v1/family')
   },

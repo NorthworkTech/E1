@@ -18,7 +18,7 @@ function formatFamilyCode(code: string): string {
 }
 
 export function FamilyPage() {
-  useDocumentTitle('Family')
+  useDocumentTitle('Shared lists')
   const [family, setFamily] = useState<Family | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -62,22 +62,22 @@ export function FamilyPage() {
   function onCreate(e: FormEvent) {
     e.preventDefault()
     if (!name.trim()) return
-    void run(async () => (await api.createFamily(name.trim())).family, 'Family created. Share the code to invite people.')
+    void run(async () => (await api.createFamily(name.trim())).family, 'Group created. Share the code to invite people.')
   }
 
   function onJoin(e: FormEvent) {
     e.preventDefault()
     if (!code.trim()) return
-    void run(async () => (await api.joinFamily(code.trim())).family, "You've joined. Lists shared with the family now appear in Lists.")
+    void run(async () => (await api.joinFamily(code.trim())).family, "You've joined. Lists shared with the group now appear in Lists.")
   }
 
   async function onShare() {
     if (!family?.join_code) return
     const pretty = formatFamilyCode(family.join_code)
-    const text = `Join "${family.name}" on E Series: open the E Series Companion app, go to Account → Family and enter ${pretty}.`
+    const text = `Join "${family.name}" on E Series: open the E Series Companion app, go to Account → Shared lists and enter ${pretty}.`
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Join our family on E Series', text })
+        await navigator.share({ title: 'Join our group on E Series', text })
         return
       }
     } catch (err) {
@@ -96,7 +96,7 @@ export function FamilyPage() {
   return (
     <div className="page stack">
       <PageHeader
-        title="Family"
+        title="Shared lists"
         back={{ to: '/account', label: 'Account' }}
         subtitle={`Share lists with up to ${family?.max_members ?? 6} people. Everyone can tick things off here or on their E1.`}
       />
@@ -109,9 +109,9 @@ export function FamilyPage() {
       ) : !family ? (
         <>
           <form className="panel stack" onSubmit={onCreate}>
-            <h2 style={{ margin: 0 }}>Start a family</h2>
+            <h2 style={{ margin: 0 }}>Start a group</h2>
             <div className="field">
-              <label htmlFor="family-name">Family name</label>
+              <label htmlFor="family-name">Group name</label>
               <input
                 id="family-name"
                 value={name}
@@ -121,12 +121,12 @@ export function FamilyPage() {
               />
             </div>
             <button type="submit" className="btn btn-primary" disabled={busy || !name.trim()}>
-              Create family
+              Create group
             </button>
           </form>
 
           <form className="panel stack" onSubmit={onJoin}>
-            <h2 style={{ margin: 0 }}>Join a family</h2>
+            <h2 style={{ margin: 0 }}>Join a group</h2>
             <p className="muted" style={{ margin: 0 }}>
               Have an invite code? Enter it here.
             </p>
@@ -145,7 +145,7 @@ export function FamilyPage() {
               />
             </div>
             <button type="submit" className="btn btn-secondary" disabled={busy || code.replace(/[^A-Z0-9]/gi, '').length < 8}>
-              Join family
+              Join group
             </button>
           </form>
         </>
@@ -154,7 +154,7 @@ export function FamilyPage() {
           <div className="panel stack-sm">
             <h2 style={{ margin: 0 }}>{family.name}</h2>
             <span className="muted">
-              {family.members.length} of {family.max_members} people · {isOwner ? 'You manage this family' : 'Member'}
+              {family.members.length} of {family.max_members} people · {isOwner ? 'You manage this group' : 'Member'}
             </span>
           </div>
 
@@ -169,7 +169,7 @@ export function FamilyPage() {
                     {formatFamilyCode(family.join_code)}
                   </span>
                   <p className="muted" style={{ margin: 0 }}>
-                    Works until {formatDate(family.join_code_expires_at)}. They enter it under Account → Family.
+                    Works until {formatDate(family.join_code_expires_at)}. They enter it under Account → Shared lists.
                   </p>
                   <div className="actions-row">
                     <button type="button" className="btn btn-primary" onClick={() => void onShare()}>
@@ -198,7 +198,7 @@ export function FamilyPage() {
             </div>
           ) : null}
 
-          <Group title="People" footer="Open a list and turn on “Share with family” to let everyone here see and edit it.">
+          <Group title="People" footer="Open a list and turn on “Share with your group” to let everyone here see and edit it.">
             {family.members.map((m) => (
               <Row
                 key={m.user_id}
@@ -220,7 +220,7 @@ export function FamilyPage() {
           </Group>
 
           {confirmRemove ? (
-            <div className="panel stack" role="alertdialog" aria-label="Remove from family">
+            <div className="panel stack" role="alertdialog" aria-label="Remove from group">
               <p style={{ margin: 0 }}>
                 Remove {confirmRemove.name}? They lose access to shared lists, and lists they shared stop being shared.
               </p>
@@ -250,17 +250,17 @@ export function FamilyPage() {
             <Row
               icon={isOwner ? 'trash' : 'logout'}
               tone="danger"
-              title={isOwner ? 'Delete family' : 'Leave family'}
+              title={isOwner ? 'Delete group' : 'Leave group'}
               onClick={() => setConfirmLeave(true)}
             />
           </Group>
 
           {confirmLeave ? (
-            <div className="panel stack" role="alertdialog" aria-label={isOwner ? 'Delete family' : 'Leave family'}>
+            <div className="panel stack" role="alertdialog" aria-label={isOwner ? 'Delete group' : 'Leave group'}>
               <p style={{ margin: 0 }}>
                 {isOwner
-                  ? 'Delete this family? Everyone is removed and shared lists go back to their owners.'
-                  : 'Leave this family? Lists others shared will no longer appear, and yours will no longer be shared.'}
+                  ? 'Delete this group? Everyone is removed and shared lists go back to their owners.'
+                  : 'Leave this group? Lists others shared will no longer appear, and yours will no longer be shared.'}
               </p>
               <div className="actions-row">
                 <button
@@ -273,10 +273,10 @@ export function FamilyPage() {
                       else await api.leaveFamily()
                       setConfirmLeave(false)
                       return null
-                    }, isOwner ? 'Family deleted.' : 'You left the family.')
+                    }, isOwner ? 'Group deleted.' : 'You left the group.')
                   }
                 >
-                  {isOwner ? 'Delete family' : 'Leave family'}
+                  {isOwner ? 'Delete group' : 'Leave group'}
                 </button>
                 <button type="button" className="btn btn-secondary" onClick={() => setConfirmLeave(false)}>
                   Cancel

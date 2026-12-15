@@ -628,9 +628,9 @@ function displayName(email) {
 
 function parseFamilyName(raw) {
   const name = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
-  if (!name) return { ok: false, message: "Give your family a name." };
+  if (!name) return { ok: false, message: "Give your group a name." };
   if (Array.from(name).length > FAMILY_NAME_MAX) {
-    return { ok: false, message: `Family name must be ${FAMILY_NAME_MAX} characters or fewer.` };
+    return { ok: false, message: `Group name must be ${FAMILY_NAME_MAX} characters or fewer.` };
   }
   return { ok: true, value: name };
 }
@@ -2512,17 +2512,8 @@ export default {
       await readySchema();
 
       if (req.method === "POST" && path === "/v1/auth/register") {
-        const body = await req.json().catch(() => ({}));
-        const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-        const password = typeof body.password === "string" ? body.password : "";
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(req, { message: "Enter a valid email address." }, 400);
-        if (password.length < 8) return json(req, { message: "Password must be at least 8 characters." }, 400);
-        const existing = await query(`SELECT id FROM users WHERE email='${esc(email)}'`);
-        if (existing.length) return json(req, { message: "An account with that email already exists. Sign in instead." }, 400);
-        const id = newId(), now = new Date().toISOString(), ph = hashPassword(password);
-        // For now: no email verification — mark verified at create so sign-in works immediately.
-        await query(`INSERT INTO users (id,email,password_hash,email_verified_at,created_at,trial_consumed,stripe_customer_id,had_subscription) VALUES ('${esc(id)}','${esc(email)}','${esc(ph)}','${now}','${now}',0,NULL,0)`);
-        return json(req, { ok: true, message: "Account created. You can sign in now." });
+        // New accounts start with "Continue with Northwork" (/v1/auth/northwork); email+password is sign-in only.
+        return json(req, { message: "New accounts use Continue with Northwork.", code: "signup_closed" }, 403);
       }
 
       if (req.method === "GET" && path === "/v1/auth/verify-email") {
@@ -3620,7 +3611,7 @@ export default {
         const notes = await query(
           `SELECT * FROM cloud_notes WHERE user_id=${sqlStr(userId)} AND (deleted_at IS NULL OR deleted_at > ${cutoff}) ORDER BY updated_at DESC`,
         );
-        // Own lists plus lists shared into the user's Pocket Family (those carry the owner's name).
+        // Own lists plus lists shared into the user's Shared lists group (those carry the owner's name).
         const lists = await query(
           `SELECT l.*, u.email AS owner_email FROM cloud_lists l JOIN users u ON u.id=l.user_id WHERE ${listAccessSql(userId)} AND (l.deleted_at IS NULL OR l.deleted_at > ${cutoff}) ORDER BY l.updated_at DESC`,
         );
@@ -3724,8 +3715,8 @@ export default {
         const gate = await requireSessionUser(req);
         if (gate.error) return gate.error;
         const me = gate.user.id;
-        const notOwner = () => json(req, { message: "Only the family's owner can do that.", code: "not_family_owner" }, 403);
-        const noFamily = () => json(req, { message: "You're not in a family yet.", code: "not_found" }, 404);
+        const notOwner = () => json(req, { message: "Only the group's owner can do that.", code: "not_family_owner" }, 403);
+        const noFamily = () => json(req, { message: "You're not in a group yet.", code: "not_found" }, 404);
         const unshareListsOf = (userId, familyId) =>
           query(`UPDATE cloud_lists SET family_id=NULL WHERE user_id=${sqlStr(userId)} AND family_id=${sqlStr(familyId)}`);
 
@@ -3738,7 +3729,7 @@ export default {
           const parsed = parseFamilyName(body?.name);
           if (!parsed.ok) return json(req, { message: parsed.message }, 400);
           if (await myFamily(me)) {
-            return json(req, { message: "You're already in a family.", code: "family_exists" }, 409);
+            return json(req, { message: "You're already in a group.", code: "family_exists" }, 409);
           }
           const code = await freshFamilyCode();
           if (!code) return json(req, { message: "Couldn't make a code. Try again." }, 409);
@@ -3794,11 +3785,11 @@ export default {
           const current = await myFamily(me);
           if (current) {
             if (current.id === fam.id) return json(req, { family: await serializeFamily(current, me) });
-            return json(req, { message: "You're already in a family. Leave it first.", code: "family_exists" }, 409);
+            return json(req, { message: "You're already in a group. Leave it first.", code: "family_exists" }, 409);
           }
           const count = await query(`SELECT COUNT(*) AS n FROM family_members WHERE family_id=${sqlStr(fam.id)}`);
           if (Number(count[0]?.n || 0) >= FAMILY_MAX_MEMBERS) {
-            return json(req, { message: `A family can have up to ${FAMILY_MAX_MEMBERS} people.`, code: "family_full" }, 409);
+            return json(req, { message: `A group can have up to ${FAMILY_MAX_MEMBERS} people.`, code: "family_full" }, 409);
           }
           await query(
             `INSERT INTO family_members (user_id,family_id,role,joined_at) VALUES (${sqlStr(me)},${sqlStr(fam.id)},'member',${sqlStr(new Date().toISOString())}) ON CONFLICT (user_id) DO NOTHING`,
@@ -3809,7 +3800,7 @@ export default {
           const fam = await myFamily(me);
           if (!fam) return noFamily();
           if (fam.owner_user_id === me) {
-            return json(req, { message: "You own this family. Delete it instead, or remove people first." }, 400);
+            return json(req, { message: "You own this group. Delete it instead, or remove people first." }, 400);
           }
           await unshareListsOf(me, fam.id);
           await query(`DELETE FROM family_members WHERE user_id=${sqlStr(me)}`);
@@ -3821,11 +3812,11 @@ export default {
           if (!fam) return noFamily();
           if (fam.owner_user_id !== me) return notOwner();
           const target = decodeURIComponent(memberMatch[1]);
-          if (target === me) return json(req, { message: "You own this family. Delete it instead." }, 400);
+          if (target === me) return json(req, { message: "You own this group. Delete it instead." }, 400);
           const member = await query(
             `SELECT user_id FROM family_members WHERE user_id=${sqlStr(target)} AND family_id=${sqlStr(fam.id)}`,
           );
-          if (!member[0]) return json(req, { message: "That person isn't in your family." }, 404);
+          if (!member[0]) return json(req, { message: "That person isn't in your group." }, 404);
           await unshareListsOf(target, fam.id);
           await query(`DELETE FROM family_members WHERE user_id=${sqlStr(target)}`);
           return json(req, { family: await serializeFamily(fam, me) });
@@ -3971,7 +3962,7 @@ export default {
         const gate = await requireEntitledUser(req);
         if (gate.error) return gate.error;
         const includeDeleted = u.searchParams.get("include_deleted") === "1";
-        // Own lists plus lists shared into the user's Pocket Family.
+        // Own lists plus lists shared into the user's Shared lists group.
         const rows = await query(
           `SELECT l.*, u.email AS owner_email FROM cloud_lists l JOIN users u ON u.id=l.user_id WHERE ${listAccessSql(gate.user.id)}${includeDeleted ? "" : " AND l.deleted_at IS NULL"} ORDER BY l.updated_at DESC`,
         );
@@ -4023,7 +4014,7 @@ export default {
         let familyId = null;
         if (body.shared) {
           familyId = await familyIdForUser(gate.user.id);
-          if (!familyId) return json(req, { message: "Start or join a family first." }, 400);
+          if (!familyId) return json(req, { message: "Start or join a group first." }, 400);
         }
         await query(`UPDATE cloud_lists SET family_id=${sqlNullable(familyId)} WHERE id=${sqlStr(id)}`);
         return json(req, { list: serializeListFor(await accessibleList(id, gate.user.id), gate.user.id) });

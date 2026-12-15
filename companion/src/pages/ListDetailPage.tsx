@@ -155,7 +155,7 @@ export function ListDetailPage() {
 
       {!isOwner ? (
         <div style={{ padding: '0 1rem' }}>
-          <Badge tone="accent">Shared by {meta.owner_name || 'family'}</Badge>
+          <Badge tone="accent">Shared by {meta.owner_name || 'your group'}</Badge>
         </div>
       ) : null}
 
@@ -200,9 +200,9 @@ export function ListDetailPage() {
                     <Icon name="family" size={18} stroke={2} />
                   </span>
                   <span className="cell__text">
-                    <span className="cell__title">Share with family</span>
+                    <span className="cell__title">Share with your group</span>
                     <span className="cell__detail">
-                      {meta.shared ? `Shared with ${family.name}` : 'Let your family see and edit it'}
+                      {meta.shared ? `Shared with ${family.name}` : 'Let your group see and edit it'}
                     </span>
                   </span>
                   <input
@@ -212,7 +212,7 @@ export function ListDetailPage() {
                     checked={!!meta.shared}
                     disabled={sharing}
                     onChange={(e) => void onToggleShare(e.target.checked)}
-                    aria-label="Share with family"
+                    aria-label="Share with your group"
                   />
                 </label>
               </li>
@@ -220,12 +220,12 @@ export function ListDetailPage() {
           </section>
         ) : (
           <Group>
-            <Row icon="family" to="/family" title="Share with family" detail="Set up Family to share this list." />
+            <Row icon="family" to="/family" title="Share with your group" detail="Set up Shared lists to share this list." />
           </Group>
         )
       ) : (
         <p className="muted" style={{ padding: '0 1rem', margin: 0, fontSize: '0.875rem' }}>
-          {meta.owner_name || 'Someone'} shared this list with your family. Changes show up for everyone.
+          {meta.owner_name || 'Someone'} shared this list with your group. Changes show up for everyone.
         </p>
       )}
 

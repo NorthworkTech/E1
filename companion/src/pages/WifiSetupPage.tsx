@@ -162,7 +162,7 @@ export function WifiSetupPage() {
             Cloud and link your E1.
           </p>
           <Link className="btn btn-primary btn-block" to="/login?return_to=/pair">
-            Sign in or create an account
+            Sign in with your Northwork account
           </Link>
           <Link className="btn btn-secondary btn-block" to="/pair">
             Link E1

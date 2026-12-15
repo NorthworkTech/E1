@@ -48,8 +48,34 @@ describe("HTTP smoke — auth, pair, entitlement gate", () => {
     expect(body.user.email_verified).toBe(true);
   });
 
-  it("magic-link → session → me", async () => {
+  it("register is closed: new accounts use Continue with Northwork", async () => {
     const app = createApp();
+    const res = await app.request("http://localhost/v1/auth/register", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "new2@example.com", password: "password123" }),
+    });
+    expect(res.status).toBe(403);
+    const body = await res.json();
+    expect(body.error.code).toBe("signup_closed");
+    expect(body.error.message).toBe("New accounts use Continue with Northwork.");
+  });
+
+  it("magic-link does not create new accounts", async () => {
+    const app = createApp();
+    const res = await app.request("http://localhost/v1/auth/magic-link", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "nobody@example.com" }),
+    });
+    expect(res.status).toBe(403);
+    const body = await res.json();
+    expect(body.error.code).toBe("signup_closed");
+  });
+
+  it("magic-link → session → me (existing account)", async () => {
+    const app = createApp();
+    getOrCreateUser("ada@example.com");
     const send = await app.request("http://localhost/v1/auth/magic-link", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -57,7 +83,6 @@ describe("HTTP smoke — auth, pair, entitlement gate", () => {
     });
     expect(send.status).toBe(200);
 
-    // Consume via createSession after getOrCreate for test (callback needs token from DB)
     const user = getOrCreateUser("ada@example.com");
     const session = createSession(user.id);
     const me = await app.request("http://localhost/v1/me", {

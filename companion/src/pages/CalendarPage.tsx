@@ -138,7 +138,7 @@ export function CalendarPage() {
               value={label}
               maxLength={40}
               onChange={(e) => setLabel(e.target.value)}
-              placeholder="Family"
+              placeholder="Home"
             />
           </div>
           <div className="field">

@@ -8,7 +8,6 @@ import { WordMark } from '../components/WordMark'
 import { useDocumentTitle } from '../components/useDocumentTitle'
 import { isCompanionAppPath, isPhoneCompanionClient } from '../lib/utils'
 
-type Mode = 'signin' | 'signup'
 type State = 'idle' | 'busy' | 'error'
 
 export function LoginPage() {
@@ -16,8 +15,6 @@ export function LoginPage() {
   const { isAuthenticated, loading, offline, error: authError, refresh } = useAuth()
   const [params] = useSearchParams()
   const returnTo = params.get('return_to') || '/home'
-  const modeParam = params.get('mode')
-  const [mode, setMode] = useState<Mode>(modeParam === 'signup' ? 'signup' : 'signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [state, setState] = useState<State>('idle')
@@ -95,11 +92,11 @@ export function LoginPage() {
             </p>
           ) : null}
           <p className="muted small">
-            New to Northwork? You can create an account on the next screen. Already have an E Series Cloud
+            New to E Series? Continue with Northwork to create your account. Already have an E Series Cloud
             account? Use the same email to keep everything.
           </p>
           <button type="button" className="btn btn-ghost btn-block" onClick={() => setUseEmail(true)}>
-            Use email and password instead
+            Sign in with email (existing accounts)
           </button>
         </div>
       </div>
@@ -115,9 +112,6 @@ export function LoginPage() {
     setState('busy')
     setError(null)
     try {
-      if (mode === 'signup') {
-        await api.register(email.trim(), password)
-      }
       await api.login(email.trim(), password)
       if (!getSessionToken()) {
         throw new ApiError("Couldn't save your sign-in on this device. Try again.", 0)
@@ -133,9 +127,9 @@ export function LoginPage() {
             : "You're offline or the server is unreachable.",
         )
       } else if (err instanceof ApiError) {
-        setError(err.message || (mode === 'signup' ? "Couldn't create account." : "Couldn't sign in."))
+        setError(err.message || "Couldn't sign in.")
       } else {
-        setError(mode === 'signup' ? "Couldn't create account." : "Couldn't sign in.")
+        setError("Couldn't sign in.")
       }
     }
   }
@@ -144,11 +138,18 @@ export function LoginPage() {
     <div className="page stack auth-page">
       <WordMark to="/" />
       <div className="stack-sm">
-        <h1>{mode === 'signup' ? 'Create your account' : 'Sign in to E Series'}</h1>
+        <h1>Sign in with email</h1>
         <p className="muted">
-          {mode === 'signup'
-            ? 'Create an E Series Cloud account with your email and a password.'
-            : 'Use the email and password for your E Series Cloud account.'}
+          For existing E Series Cloud accounts. Use the email and password you signed up with.
+        </p>
+        <p className="muted">
+          New to E Series? New accounts use Continue with Northwork
+          {onNorthwork ? '.' : (
+            <>
+              {' '}in Companion at{' '}
+              <a href="https://northwork.app/e1/app/">northwork.app/e1/app</a>.
+            </>
+          )}
         </p>
         {!phone ? (
           <p className="muted">
@@ -179,35 +180,6 @@ export function LoginPage() {
         </div>
       ) : null}
 
-      <div className="segmented" role="tablist" aria-label="Account">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'signin'}
-          className={mode === 'signin' ? 'segmented__item active' : 'segmented__item'}
-          onClick={() => {
-            setMode('signin')
-            setState('idle')
-            setError(null)
-          }}
-        >
-          Sign in
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'signup'}
-          className={mode === 'signup' ? 'segmented__item active' : 'segmented__item'}
-          onClick={() => {
-            setMode('signup')
-            setState('idle')
-            setError(null)
-          }}
-        >
-          Create account
-        </button>
-      </div>
-
       <form className="panel stack" onSubmit={(e) => void onSubmit(e)}>
         <div className="field">
           <label htmlFor="email">Email</label>
@@ -228,14 +200,13 @@ export function LoginPage() {
             id="password"
             name="password"
             type="password"
-            autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+            autoComplete="current-password"
             required
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={state === 'busy' || !cloudReady}
           />
-          {mode === 'signup' ? <p className="muted">At least 8 characters.</p> : null}
         </div>
         {error ? (
           error.includes('unreachable') || error.includes('unavailable') ? (
@@ -251,14 +222,21 @@ export function LoginPage() {
           className="btn btn-primary btn-block"
           disabled={state === 'busy' || !cloudReady}
         >
-          {state === 'busy'
-            ? mode === 'signup'
-              ? 'Creating…'
-              : 'Signing in…'
-            : mode === 'signup'
-              ? 'Create account'
-              : 'Sign in'}
+          {state === 'busy' ? 'Signing in…' : 'Sign in'}
         </button>
+        {onNorthwork ? (
+          <button
+            type="button"
+            className="btn btn-ghost btn-block"
+            onClick={() => {
+              setUseEmail(false)
+              setState('idle')
+              setError(null)
+            }}
+          >
+            Continue with Northwork instead
+          </button>
+        ) : null}
       </form>
 
       <p className="footer-note">

@@ -176,7 +176,10 @@ export function consumeMagicLink(token: string): UserRow {
     new Date().toISOString(),
     row.id,
   ]);
-  return getOrCreateUser(row.email);
+  // Sign-in only: new accounts come from "Continue with Northwork".
+  const user = findUserByEmail(row.email);
+  if (!user) throw Errors.signupClosed();
+  return user;
 }
 
 export function createSession(userId: string): { token: string; expiresAt: string } {

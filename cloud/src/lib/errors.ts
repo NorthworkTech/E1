@@ -32,5 +32,8 @@ export const Errors = {
       "pair_other_account",
       "This E1 is linked to another account. Unlink it there first.",
     ),
+  /** New accounts start with "Continue with Northwork"; email+password is sign-in only. */
+  signupClosed: () =>
+    new AppError(403, "signup_closed", "New accounts use Continue with Northwork."),
   rateLimited: () => new AppError(429, "rate_limited", "Please wait a moment and try again."),
 };

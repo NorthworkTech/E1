@@ -36,9 +36,9 @@ function myFamily(userId: string): FamilyRow | undefined {
 
 function ownedFamily(userId: string): FamilyRow {
   const fam = myFamily(userId);
-  if (!fam) throw Errors.notFound("Your family");
+  if (!fam) throw Errors.notFound("Your group");
   if (fam.owner_user_id !== userId) {
-    throw new AppError(403, "not_family_owner", "Only the family's owner can do that.");
+    throw new AppError(403, "not_family_owner", "Only the group's owner can do that.");
   }
   return fam;
 }
@@ -70,7 +70,7 @@ familyRoutes.post("/", async (c) => {
   const parsed = parseFamilyName(body?.name);
   if (!parsed.ok) throw Errors.badRequest(parsed.message);
   if (myFamily(user.id)) {
-    throw new AppError(409, "family_exists", "You're already in a family.");
+    throw new AppError(409, "family_exists", "You're already in a group.");
   }
   const id = newId();
   const now = new Date().toISOString();
@@ -133,13 +133,13 @@ familyRoutes.post("/join", async (c) => {
   const current = myFamily(user.id);
   if (current) {
     if (current.id === fam.id) return c.json({ family: serializeFamily(current, user.id) });
-    throw new AppError(409, "family_exists", "You're already in a family. Leave it first.");
+    throw new AppError(409, "family_exists", "You're already in a group. Leave it first.");
   }
   const count = get<{ n: number }>("SELECT COUNT(*) AS n FROM family_members WHERE family_id = ?", [
     fam.id,
   ]);
   if (Number(count?.n ?? 0) >= FAMILY_MAX_MEMBERS) {
-    throw new AppError(409, "family_full", `A family can have up to ${FAMILY_MAX_MEMBERS} people.`);
+    throw new AppError(409, "family_full", `A group can have up to ${FAMILY_MAX_MEMBERS} people.`);
   }
   run("INSERT INTO family_members (user_id, family_id, role, joined_at) VALUES (?, ?, 'member', ?)", [
     user.id,
@@ -152,9 +152,9 @@ familyRoutes.post("/join", async (c) => {
 familyRoutes.post("/leave", (c) => {
   const user = c.get("user")!;
   const fam = myFamily(user.id);
-  if (!fam) throw Errors.notFound("Your family");
+  if (!fam) throw Errors.notFound("Your group");
   if (fam.owner_user_id === user.id) {
-    throw Errors.badRequest("You own this family. Delete it instead, or remove people first.");
+    throw Errors.badRequest("You own this group. Delete it instead, or remove people first.");
   }
   unshareListsOf(user.id, fam.id);
   run("DELETE FROM family_members WHERE user_id = ?", [user.id]);
@@ -165,7 +165,7 @@ familyRoutes.delete("/members/:userId", (c) => {
   const user = c.get("user")!;
   const fam = ownedFamily(user.id);
   const target = c.req.param("userId");
-  if (target === user.id) throw Errors.badRequest("You own this family. Delete it instead.");
+  if (target === user.id) throw Errors.badRequest("You own this group. Delete it instead.");
   const member = get("SELECT user_id FROM family_members WHERE user_id = ? AND family_id = ?", [
     target,
     fam.id,

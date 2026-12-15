@@ -880,7 +880,7 @@ void App::render_notes() {
         int done = 0;
         for (const auto& it : L.items) done += it.checked ? 1 : 0;
         char cnt[64];
-        // Pocket Family lists say who shared them: "Shared · Anna · 2/5".
+        // Shared lists say who shared them: "Shared · Anna · 2/5".
         if (L.shared)
           std::snprintf(cnt, sizeof(cnt), "Shared%s%s \xC2\xB7 %d/%d", L.owner.empty() ? "" : " \xC2\xB7 ",
                         L.owner.c_str(), done, static_cast<int>(L.items.size()));
@@ -1151,7 +1151,7 @@ void App::render_pass() {
     if (cfg_.parental_hide_pass_share) {
       draw_status_bar();
       ui::header(canvas_, "Pass", true);
-      ui::empty_state(canvas_, Icon::Lock, "Pass hidden", "Parental controls hide pass sharing.", 360);
+      ui::empty_state(canvas_, Icon::Lock, "Pass hidden", "App locks hide pass sharing.", 360);
       return;
     }
     // Full-bleed scan view — no status bar, maximum quiet zone for scanners.
@@ -1178,7 +1178,7 @@ void App::render_pass() {
   ui::header(canvas_, "Pass", true);
   if (cfg_.parental_hide_pass_share) {
     ui::empty_state(canvas_, Icon::Lock, "Pass sharing is off",
-                    "Turned off in parental controls from Companion.", 360);
+                    "Turned off in App locks in Companion.", 360);
     return;
   }
   if (data_.passes.empty()) {

@@ -174,7 +174,7 @@ deviceSyncRoutes.post("/sync", requireDeviceToken, async (c) => {
      ORDER BY updated_at DESC`,
     [user.id, cutoff],
   );
-  // Own lists plus lists shared into the user's Pocket Family (shared ones carry the owner's name).
+  // Own lists plus lists shared into the user's Shared lists group (shared ones carry the owner's name).
   const listRows = all<ListRow & { owner_email: string }>(
     `SELECT l.*, u.email AS owner_email FROM cloud_lists l JOIN users u ON u.id = l.user_id
      WHERE ${LIST_ACCESS_SQL} AND (l.deleted_at IS NULL OR l.deleted_at > ?)

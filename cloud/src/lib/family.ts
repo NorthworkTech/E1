@@ -19,9 +19,9 @@ export function displayName(email: string | null | undefined): string {
 
 export function parseFamilyName(raw: unknown): { ok: true; value: string } | { ok: false; message: string } {
   const name = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim() : "";
-  if (!name) return { ok: false, message: "Give your family a name." };
+  if (!name) return { ok: false, message: "Give your group a name." };
   if (Array.from(name).length > FAMILY_NAME_MAX) {
-    return { ok: false, message: `Family name must be ${FAMILY_NAME_MAX} characters or fewer.` };
+    return { ok: false, message: `Group name must be ${FAMILY_NAME_MAX} characters or fewer.` };
   }
   return { ok: true, value: name };
 }

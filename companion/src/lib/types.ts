@@ -49,9 +49,9 @@ export interface PocketList {
   updated_at: string
   updated_by_device_id: string
   deleted_at?: string | null
-  /** Shared with the owner's Pocket Family (everyone in it can read and tick it off). */
+  /** Shared with the owner's Shared lists group (everyone in it can read and tick it off). */
   shared?: boolean
-  /** False when someone else in your family made this list. */
+  /** False when someone else in your group made this list. */
   is_owner?: boolean
   /** Display name of the person who made the list. */
   owner_name?: string

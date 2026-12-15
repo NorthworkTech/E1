@@ -29,7 +29,7 @@ export function PhoneOnlyPage() {
   const url = companionPublicUrl()
   const phone = isPhoneCompanionClient()
   const resume = Boolean(from && from.startsWith('/'))
-  const next = resume ? from : '/login?mode=signup'
+  const next = resume ? from : '/login'
 
   if (phone) {
     return (
@@ -43,7 +43,7 @@ export function PhoneOnlyPage() {
         <ol className="panel stack-sm" style={{ listStyle: 'decimal', paddingLeft: '1.35rem', margin: 0 }}>
           <li>Share → Add to Home Screen</li>
           <li>Open Companion from your Home Screen</li>
-          <li>{resume ? 'Continue where you left off' : 'Create an account or sign in'}</li>
+          <li>{resume ? 'Continue where you left off' : 'Sign in with your Northwork account'}</li>
         </ol>
         <Link className="btn btn-primary btn-block" to={next}>
           {resume ? 'Continue' : 'Download Companion'}

@@ -11,7 +11,7 @@ import { EmptyState, PageHeader, Row, SkeletonList } from '../components/ui'
 
 function sharedChip(l: PocketList) {
   if (!l.shared) return null
-  return <span className="chip chip-accent chip--sm">Shared · {l.is_owner === false ? l.owner_name || 'Family' : 'You'}</span>
+  return <span className="chip chip-accent chip--sm">Shared · {l.is_owner === false ? l.owner_name || 'Group' : 'You'}</span>
 }
 
 export function ListsListPage() {

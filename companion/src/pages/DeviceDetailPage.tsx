@@ -142,10 +142,10 @@ export function DeviceDetailPage() {
         hide_pass_share: hidePassShare,
         block_connectors: blockConnectors,
       })
-      setMsg('Parental controls saved. E1 applies them when online.')
+      setMsg('App locks saved. E1 applies them when online.')
     } catch (err) {
       if (isNetworkError(err)) setError("You're offline or the server is unreachable.")
-      else setError("Couldn't save parental controls.")
+      else setError("Couldn't save app locks.")
     } finally {
       setBusy(false)
     }
@@ -344,7 +344,7 @@ export function DeviceDetailPage() {
           </form>
 
           <form className="panel stack" onSubmit={(e) => void onSaveParental(e)}>
-            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Parental controls</h2>
+            <h2 style={{ margin: 0, fontSize: '1.05rem' }}>App locks</h2>
             <p className="muted" style={{ margin: 0 }}>
               Require the on-device PIN before opening selected apps. The PIN never leaves E1.
             </p>
@@ -379,7 +379,7 @@ export function DeviceDetailPage() {
               Block connectors in Companion
             </label>
             <button type="submit" className="btn btn-primary" disabled={busy}>
-              Save parental controls
+              Save app locks
             </button>
           </form>
 

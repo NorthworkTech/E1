@@ -331,11 +331,11 @@ export function AdminPage() {
       d.parental?.hide_pass_share || d.parental?.block_connectors || (d.parental?.pin_gated_apps?.length ?? 0) > 0,
     )
     if (!hasLock) {
-      setNotice('No parental locks are set on this device.')
+      setNotice('No app locks are set on this device.')
       return
     }
-    if (!window.confirm('Unlock/disable all parental restrictions on this device?')) return
-    await patchDevice(d.id, { unlock_parental: true }, 'Parental locks cleared.')
+    if (!window.confirm('Turn off all app locks on this device?')) return
+    await patchDevice(d.id, { unlock_parental: true }, 'App locks cleared.')
   }
 
   async function toggleSdFlag(d: AdminDevice) {
@@ -343,7 +343,7 @@ export function AdminPage() {
   }
 
   async function resetDeviceSettings(d: AdminDevice) {
-    if (!window.confirm(`Wipe/reset all settings on “${d.device_name}” (volume, brightness, lock message, parental locks, queued Wi‑Fi)? This does not unpair it.`)) return
+    if (!window.confirm(`Wipe/reset all settings on “${d.device_name}” (volume, brightness, lock message, app locks, queued Wi‑Fi)? This does not unpair it.`)) return
     await patchDevice(d.id, { reset: true }, 'Device settings wiped to defaults.')
   }
 
@@ -723,7 +723,7 @@ export function AdminPage() {
                   <div className="list-meta">
                     volume {d.volume_percent}% · brightness {d.brightness_percent}% · microSD{' '}
                     {d.sd_present ? 'reported present' : 'not reported'}
-                    {hasLock ? ' · parental locks ON' : ''}
+                    {hasLock ? ' · app locks on' : ''}
                     {d.lock_message ? ` · lock message “${d.lock_message}”` : ''}
                     {d.pending_wifi_ssid ? ` · Wi‑Fi “${d.pending_wifi_ssid}” queued` : ''}
                   </div>
@@ -744,7 +744,7 @@ export function AdminPage() {
                       Push Wi‑Fi
                     </button>
                     <button type="button" className="btn btn-ghost" disabled={busy || !hasLock} onClick={() => void toggleParentalLock(d)}>
-                      Unlock parental
+                      Clear app locks
                     </button>
                     <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => void toggleSdFlag(d)}>
                       {d.sd_present ? 'Clear SD flag' : 'Mark SD present'}

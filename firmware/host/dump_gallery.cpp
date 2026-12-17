@@ -112,7 +112,7 @@ int main(int argc, char** argv) {
   int i = 0;
   for (int sidx = 0; sidx < n_screens; ++sidx) {
     const ScreenId id = static_cast<ScreenId>(sidx);
-    if (id == ScreenId::OnboardingWifiConnecting) continue;
+    if (id == ScreenId::OnboardingWifiConnecting || id == ScreenId::LedgerComingSoon) continue;
     int tab = 0;
     if (id == ScreenId::ListsList || id == ScreenId::ListsDetail) tab = 1;
     if (id == ScreenId::ClockAlarms || id == ScreenId::ClockAlarmEdit) tab = 1;

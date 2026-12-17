@@ -8,8 +8,8 @@
   --lp-accent-soft: #2f7a5c;
   --lp-dark: #171c19;
   --lp-subtle: #e0dbd0;
-  --lp-font-display: 'Fraunces', 'Source Serif 4', Georgia, serif;
-  --lp-font-ui: 'Outfit', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --lp-font-display: var(--font-display);
+  --lp-font-ui: var(--font-ui);
   --lp-max: 72rem;
 
   min-height: 100dvh;

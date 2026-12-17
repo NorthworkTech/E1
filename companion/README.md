@@ -59,7 +59,7 @@ All API calls use `credentials: 'include'` (httpOnly session cookie).
 
 - Word mark: **Northwork E1** (E Series); app name **E Series Companion**; OS **Frost Paper**
 - Subscription product: **E Series Cloud** only (never “Connect” or “Pocket Cloud”)
-- Typography: Source Serif 4 (display) + DM Sans (UI)
+- Typography: Inter Display (titles) + Inter (UI), self-hosted in `src/fonts/` (Latin subset, SIL OFL 1.1)
 - Accent: deep forest green on soft warm light surface
 
 ## Routes

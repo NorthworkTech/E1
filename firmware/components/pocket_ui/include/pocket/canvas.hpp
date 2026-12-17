@@ -27,18 +27,18 @@ class Canvas {
   void vline(int x, int y, int h, Gray g);
   void line(int x0, int y0, int x1, int y1, Gray g);
 
-  /** Type roles — DM Sans (UI) + Source Serif 4 (display), 1-bit for the mono panel. */
+  /** Type roles — Inter (UI) + Inter Display (titles, numerals); Source Serif 4 for books, 1-bit for the mono panel. */
   enum class TextRole : uint8_t {
-    StatusBar,    // DM Sans SemiBold 21
-    Secondary,    // DM Sans 23
-    Body,         // DM Sans 27
-    ScreenTitle,  // Source Serif 4 SemiBold 40
-    WordMark,     // Source Serif 4 SemiBold 40
-    PinDigit,     // Source Serif 4 Display 48 (digits)
-    HugeClock,    // Source Serif 4 Display 170 (digits + colon)
-    Caption,      // DM Sans Medium 19 — labels, meta
-    BodyStrong,   // DM Sans SemiBold 27 — emphasis
-    Hero,         // Source Serif 4 Display 92 (digits, °, AM/PM)
+    StatusBar,    // Inter SemiBold 20
+    Secondary,    // Inter 22
+    Body,         // Inter 26
+    ScreenTitle,  // Inter Display Medium 38
+    WordMark,     // Inter Display Medium 38
+    PinDigit,     // Inter Display Medium 44 (digits)
+    HugeClock,    // Inter Display 150 (digits + colon)
+    Caption,      // Inter Medium 19 — labels, meta
+    BodyStrong,   // Inter SemiBold 26 — emphasis
+    Hero,         // Inter Display 84 (digits, °, AM/PM)
     Reading,      // Source Serif 4 24 — long-form book text
   };
 

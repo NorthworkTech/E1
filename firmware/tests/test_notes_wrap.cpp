@@ -47,7 +47,7 @@ struct TCloud : PlatformCloud {
   std::string stt_transcribe(const std::vector<uint8_t>&) override {
     return "This is a long dictated note body meant to prove word-wrap works "
            "correctly across many lines instead of clipping to a single line "
-           "that runs off the right edge of the screen.";
+           "that runs off the right edge of the screen, whatever the font in use.";
   }
 };
 struct TAudio : PlatformAudio {

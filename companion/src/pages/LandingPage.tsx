@@ -60,7 +60,7 @@ function DeviceHero() {
           y="88"
           textAnchor="middle"
           fill="#1a1f1c"
-          fontFamily="Fraunces, Georgia, serif"
+          fontFamily="'Inter Display', Inter, sans-serif"
           fontSize="22"
           fontWeight="600"
         >
@@ -71,7 +71,7 @@ function DeviceHero() {
           y="118"
           textAnchor="middle"
           fill="#5c6560"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="Inter, sans-serif"
           fontSize="13"
         >
           E1
@@ -84,7 +84,7 @@ function DeviceHero() {
           <rect x="134" y="214" width="52" height="52" rx="10" />
           <rect x="190" y="214" width="52" height="52" rx="10" />
         </g>
-        <g fill="#1a1f1c" fontFamily="Outfit, sans-serif" fontSize="9" textAnchor="middle">
+        <g fill="#1a1f1c" fontFamily="Inter, sans-serif" fontSize="9" textAnchor="middle">
           <text x="104" y="220">Notes</text>
           <text x="160" y="220">Lists</text>
           <text x="216" y="220">Music</text>
@@ -98,7 +98,7 @@ function DeviceHero() {
           y="358"
           textAnchor="middle"
           fill="#1a1f1c"
-          fontFamily="Fraunces, Georgia, serif"
+          fontFamily="'Inter Display', Inter, sans-serif"
           fontSize="28"
           fontWeight="500"
         >
@@ -109,7 +109,7 @@ function DeviceHero() {
           y="386"
           textAnchor="middle"
           fill="#5c6560"
-          fontFamily="Outfit, sans-serif"
+          fontFamily="Inter, sans-serif"
           fontSize="11"
         >
           Monday

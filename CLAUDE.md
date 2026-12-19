@@ -4,6 +4,10 @@ Calm e-ink device (Northwork E1, E Series, running Frost Paper (FrostOS family);
 e-paper), the phone-only E Series Companion PWA, and the E Series Cloud API. See README.md and
 each package README.
 
+**Start here:** `docs/handoff.md` has the current versions, the exact shipping steps (firmware,
+Companion, the E Series Cloud Neon Function), the Northwork rules that apply here, and open items.
+Keep it current when you ship.
+
 ## Deploy policy (owner's standing instruction: "Always deploy")
 
 - Finished, tested work goes to `main` — no need to ask first. Push to `main` runs
